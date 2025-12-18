@@ -1,5 +1,5 @@
 <script setup>
-import { departmentApi } from "~/apis/admin/index.js";
+import { DepartmentApi } from "@/apis/admin/index.js";
 import { useTableCurd } from "@/composables/useTableHook.js";
 import { onMounted } from "vue";
 import DataTable from "@/components/DataTable.vue";
@@ -22,7 +22,7 @@ const {
     onCreate,
     onSubmit,
     formRef,
-} = useTableCurd(departmentApi);
+} = useTableCurd(DepartmentApi);
 
 onMounted(async () => {
     refresh();

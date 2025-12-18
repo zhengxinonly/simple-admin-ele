@@ -1,5 +1,5 @@
 <script setup>
-import { rightsApi } from "~/apis/admin/index.js";
+import { RightsApi } from "@/apis/admin/index.js";
 import { useTableCurd } from "@/composables/useTableHook.js";
 import { onMounted, ref } from "vue";
 import SearchForm from "@/components/SearchForm.vue";
@@ -23,7 +23,7 @@ const {
     onCreate,
     onSubmit,
     formRef,
-} = useTableCurd(rightsApi);
+} = useTableCurd(RightsApi);
 
 onMounted(async () => {
     refresh();

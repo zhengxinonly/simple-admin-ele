@@ -1,5 +1,5 @@
 <script setup>
-import { dictApi } from "~/apis/admin/index.js";
+import { DictApi } from "@/apis/admin/index.js";
 import { useTableCurd } from "@/composables/useTableHook.js";
 import { onMounted } from "vue";
 import SearchForm from "@/components/SearchForm.vue";
@@ -23,7 +23,7 @@ const {
     onCreate,
     onSubmit,
     formRef,
-} = useTableCurd(dictApi);
+} = useTableCurd(DictApi);
 
 onMounted(async () => {
     refresh();

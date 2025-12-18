@@ -1,5 +1,5 @@
 <script setup>
-import { loginApi } from "@/apis/admin/index.js";
+import { LoginApi } from "@/apis/admin/index.js";
 import { useUserStore } from "@/stores/useUserStore.js";
 import { useRoute } from "vue-router";
 import { onMounted, reactive, ref, watch } from "vue";
@@ -17,7 +17,7 @@ function loginHooks() {
     const remember = ref(true);
     const onSubmit = async () => {
         // 登录成功
-        const r_json = await loginApi.login(form);
+        const r_json = await LoginApi.login(form);
         userStore.setUser(r_json.data);
         await router.push({ path: route.query.next || "/" });
     };
@@ -35,6 +35,12 @@ watch(form, old => {
 onMounted(async () => {
     Object.assign(form, JSON.parse(localStorage.getItem("remember") || "{}"));
 });
+
+// 开发环境自动填充（方便测试）
+if (process.env.NODE_ENV === "development") {
+    form.mobile = "18675867241";
+    form.password = "123456";
+}
 </script>
 
 <template>

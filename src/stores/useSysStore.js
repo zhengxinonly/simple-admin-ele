@@ -1,5 +1,5 @@
 import { defineStore } from "pinia";
-import { roleApi } from "~/apis/admin/index.js";
+import { RoleApi } from "@/apis/admin/index.js";
 
 function isEmpty(value) {
     // null 或 undefined
@@ -36,7 +36,7 @@ export const useSysStore = defineStore("sys-store", {
     actions: {
         async get_role_data() {
             if (isEmpty(this.role_data)) {
-                const response = await roleApi.get_role_tree();
+                const response = await RoleApi.get_role_tree();
                 this.role_data = response.data;
             } else {
                 return this.role_data;

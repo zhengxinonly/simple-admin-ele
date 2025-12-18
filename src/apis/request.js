@@ -73,27 +73,30 @@ request.interceptors.response.use(
 );
 
 export class BaseApi {
-    constructor(url) {
-        this.url = url;
-    }
+    // 类属性，用于存储 URL
+    static url = "";
 
-    async getList(params) {
+    static async getList(params) {
         return request.get(this.url, { params });
     }
 
-    async post(data) {
+    static async deleteList(params) {
+        return request.delete(this.url, { params });
+    }
+
+    static async post(data) {
         return request.post(this.url, data);
     }
 
-    async put(data) {
+    static async put(data) {
         return request.put(this.url, data);
     }
 
-    async delete(id) {
-        return request.delete(`${this.url}/${id}`);
+    static async get(id) {
+        return request.get(`${this.url}/${id}`);
     }
 
-    async get(id) {
-        return request.get(`${this.url}/${id}`);
+    static async delete(id) {
+        return request.delete(`${this.url}/${id}`);
     }
 }

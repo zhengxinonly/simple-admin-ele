@@ -1,7 +1,7 @@
 import { useRouter } from "vue-router";
 import { reactive, ref } from "vue";
 import { showModal, toast } from "@/composables/util.js";
-import { loginApi } from "@/apis/admin/index.js";
+import { LoginApi } from "@/apis/admin/index.js";
 import { useUserStore } from "@/stores/useUserStore.js";
 
 export function useRePassword() {
@@ -43,7 +43,7 @@ export function useRePassword() {
                 return false;
             }
             formDrawerRef.value.showLoading();
-            loginApi
+            LoginApi
                 .rePassword(form)
                 .then(res => {
                     toast("修改密码成功，请重新登录");

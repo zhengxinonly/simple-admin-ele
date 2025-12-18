@@ -1,5 +1,5 @@
 <script setup>
-import { userApi, departmentApi } from "~/apis/admin/index.js";
+import { UserApi, DepartmentApi } from "@/apis/admin/index.js";
 import { onMounted, ref } from "vue";
 import { useSysStore } from "@/stores/useSysStore.js";
 import { useTableCurd } from "@/composables/useTableHook.js";
@@ -23,7 +23,7 @@ async function initRoleMap() {
 const select_data = ref(null);
 const tree_data = ref([]);
 onMounted(async () => {
-    const response = await departmentApi.getDepartmentTreeSelect();
+    const response = await DepartmentApi.getDepartmentTreeSelect();
     tree_data.value = response.data;
 });
 
@@ -50,7 +50,7 @@ const {
     onCreate,
     onSubmit,
     formRef,
-} = useTableCurd(userApi);
+} = useTableCurd(UserApi);
 
 const validatePhoneNumber = (rule, value, callback) => {
     const regex = /^1[3-9]\d{9}$/; // 中国大陆手机号码正则表达式

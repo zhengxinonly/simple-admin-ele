@@ -1,5 +1,5 @@
 <script setup>
-import { rightsApi, roleApi } from "~/apis/admin/index.js";
+import { RightsApi, RoleApi } from "@/apis/admin/index.js";
 import { onMounted, reactive, ref } from "vue";
 import { useTableCurd } from "@/composables/useTableHook.js";
 import DataTable from "@/components/DataTable.vue";
@@ -22,7 +22,7 @@ const {
     onCreate,
     onSubmit,
     formRef,
-} = useTableCurd(roleApi);
+} = useTableCurd(RoleApi);
 
 onMounted(async () => {
     refresh();
@@ -38,12 +38,12 @@ function authorizeHoos() {
         authorizeDrawerRef.value.show();
         if (permission_tree_data.length === 0) {
             // 加载所有的权限
-            rightsApi.get_list_with_tree().then(res => {
+            RightsApi.get_list_with_tree().then(res => {
                 permission_tree_data.push(...res.data);
             });
         }
         // 设置当前角色的权限
-        roleApi.get_role_permission(row.id).then(res => {
+        RoleApi.get_role_permission(row.id).then(res => {
             permission_tree_ref.value.setCheckedKeys(res.data, false);
         });
         authorizeData.name = row.name;
@@ -56,7 +56,7 @@ function authorizeHoos() {
         ids.push(...ids2);
 
         // roleApi
-        roleApi.put_role_permission(authorizeData.id, { rights_ids: ids }).then(function (res) {
+        RoleApi.put_role_permission(authorizeData.id, { rights_ids: ids }).then(function (res) {
             authorizeDrawerRef.value.hide();
         });
     };

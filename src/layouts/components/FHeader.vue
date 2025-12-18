@@ -1,5 +1,5 @@
 <script setup>
-import { loginApi } from "@/apis/admin/index.js";
+import { LoginApi } from "@/apis/admin/index.js";
 import { useRouter } from "vue-router";
 import { useRePassword, useLogout } from "~/layouts/components/rePasswordHook.js";
 import { useMenuStore } from "@/stores/useMenuStore.js";
