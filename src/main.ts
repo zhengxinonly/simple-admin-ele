@@ -1,0 +1,19 @@
+import { createApp } from "vue";
+import ElementPlus from "element-plus";
+import zhCn from "element-plus/dist/locale/zh-cn.mjs";
+import "element-plus/dist/index.css";
+import { Icon } from "@iconify/vue";
+
+import App from "@/App.vue";
+import router from "@/router";
+import { pinia } from "@/stores";
+import "@/styles/index.scss";
+
+const app = createApp(App);
+
+app.component("Icon", Icon);
+app.use(pinia);
+app.use(router);
+app.use(ElementPlus, { locale: zhCn });
+
+app.mount("#app");
